@@ -455,7 +455,7 @@ class ComponentInheritanceTest extends TestCase
             Components\Widget\Ribbon::class => ['lg', 'xl'],
             Components\Widget\UserBlock::class => ['sm'],
             Components\Tool\Modal::class => [
-                'sm', 'lg', 'xl', 'fullscreen', 'fullscreen-sm-down',
+                'sm', 'lg', 'xl', 'xxl', 'fullscreen', 'fullscreen-sm-down',
                 'fullscreen-md-down', 'fullscreen-lg-down',
                 'fullscreen-xl-down', 'fullscreen-xxl-down',
             ],
@@ -476,6 +476,10 @@ class ComponentInheritanceTest extends TestCase
     {
         $progress = new Components\Widget\Progress(50, null, 'xxs');
         $ribbon = new Components\Widget\Ribbon('Label', null, 'xl');
+        $modal = new Components\Tool\Modal('mid', null, null, 'xxl');
+
+        $this->assertStringContainsString('modal-xxl', $modal->makeModalDialogClass());
+
         $modal = new Components\Tool\Modal('mid', null, null, 'fullscreen');
 
         $this->assertStringContainsString('progress-xxs', $progress->makeProgressClass());

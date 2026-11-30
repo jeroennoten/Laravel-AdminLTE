@@ -43,17 +43,17 @@ As an example, the current **Datatables** configuration for the package is:
             [
                 'type' => 'js',
                 'asset' => false,
-                'location' => '//cdn.datatables.net/2.1.8/js/dataTables.min.js',
+                'location' => '//cdn.datatables.net/2.3.8/js/dataTables.min.js',
             ],
             [
                 'type' => 'js',
                 'asset' => false,
-                'location' => '//cdn.datatables.net/2.1.8/js/dataTables.bootstrap5.min.js',
+                'location' => '//cdn.datatables.net/2.3.8/js/dataTables.bootstrap5.min.js',
             ],
             [
                 'type' => 'css',
                 'asset' => false,
-                'location' => '//cdn.datatables.net/2.1.8/css/dataTables.bootstrap5.min.css',
+                'location' => '//cdn.datatables.net/2.3.8/css/dataTables.bootstrap5.min.css',
             ],
         ],
     ],
@@ -156,6 +156,14 @@ php artisan adminlte:plugins install --plugin=flatpickr
 ```
 
 All the plugins will be installed in the `public/vendor` folder of your Laravel project. Once they are installed, you need to setup their configuration as explained before in order to use the plugins on the blade files.
+
+> [!Note]
+> A few plugins are spread over more than one npm package, for example a framework specific theme or an optional dependency. When that is the case, the command names every package it needs on its suggestion, so you can copy it as it is:
+>
+> ```sh
+> npm i datatables.net-buttons@^3.2 datatables.net-buttons-bs5@^3.2 jszip@^3.10 pdfmake@^0.3
+> php artisan adminlte:plugins install --plugin=datatablesButtons
+> ```
 
 > [!Important]
 > **The catalogue of the command and the `plugins` array of the configuration file are two different lists**, and they only partially overlap. The command knows how to copy the files of a library out of your `node_modules` folder; the configuration array tells the layout which files to add to a page. So:

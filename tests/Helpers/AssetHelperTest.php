@@ -255,10 +255,14 @@ class AssetHelperTest extends TestCase
         $this->assertStringContainsString('admin-lte@'.AssetHelper::adminlteVersion(), $url);
         $this->assertMatchesRegularExpression('/admin-lte@\d+\.\d+/', $url);
 
-        // The detected version must be the one composer installed.
+        // The detected version must be the release line that composer
+        // installed. The patch version is left out, so a release that did not
+        // reach the CDN yet does not turn the locations into broken links.
 
         $installed = \Composer\InstalledVersions::getPrettyVersion('almasaeed2010/adminlte');
-        $this->assertEquals(ltrim($installed, 'v'), AssetHelper::adminlteVersion());
+        preg_match('/^v?(\d+\.\d+)/', $installed, $matches);
+
+        $this->assertEquals($matches[1], AssetHelper::adminlteVersion());
     }
 
     public function testResolveThePublishedAssets()
@@ -678,10 +682,13 @@ class AssetHelperTest extends TestCase
 
     public function testAdminlteVersionIgnoresAnEmptyConfiguredVersion()
     {
-        $installed = ltrim(
+        preg_match(
+            '/^v?(\d+\.\d+)/',
             InstalledVersions::getPrettyVersion('almasaeed2010/adminlte'),
-            'v'
+            $matches
         );
+
+        $installed = $matches[1];
 
         // An empty or invalid configured version is ignored, so the installed
         // version is detected instead.
@@ -707,7 +714,7 @@ class AssetHelperTest extends TestCase
         };
 
         $this->withFakeInstalledVersions($mutator, function () {
-            $this->assertEquals('4.9.1', AssetHelper::adminlteVersion());
+            $this->assertEquals('4.9', AssetHelper::adminlteVersion());
         });
     }
 

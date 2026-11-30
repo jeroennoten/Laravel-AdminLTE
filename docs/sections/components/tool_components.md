@@ -180,17 +180,17 @@ The `Datatables` entry is already available on the `plugins` section of the conf
             [
                 'type' => 'js',
                 'asset' => false,
-                'location' => '//cdn.datatables.net/2.1.8/js/dataTables.min.js',
+                'location' => '//cdn.datatables.net/2.3.8/js/dataTables.min.js',
             ],
             [
                 'type' => 'js',
                 'asset' => false,
-                'location' => '//cdn.datatables.net/2.1.8/js/dataTables.bootstrap5.min.js',
+                'location' => '//cdn.datatables.net/2.3.8/js/dataTables.bootstrap5.min.js',
             ],
             [
                 'type' => 'css',
                 'asset' => false,
-                'location' => '//cdn.datatables.net/2.1.8/css/dataTables.bootstrap5.min.css',
+                'location' => '//cdn.datatables.net/2.3.8/css/dataTables.bootstrap5.min.css',
             ],
         ],
     ],
@@ -203,16 +203,19 @@ Remember that you also have to make **jQuery** available on the page before thos
 If you prefer to serve the plugin files locally, install the npm package and publish it into the `public/vendor` folder, then point the `location` values to the published files and set `'asset' => true`:
 
 ```sh
-npm i datatables.net@^2.1 datatables.net-bs5
+npm i datatables.net@^2.1 datatables.net-bs5@^2.1
 php artisan adminlte:plugins install --plugin=datatables
 ```
 
 For the export buttons, install the **Buttons** extension as well:
 
 ```sh
-npm i datatables.net-buttons@^4.0 datatables.net-buttons-bs5 jszip pdfmake
+npm i datatables.net-buttons@^3.2 datatables.net-buttons-bs5@^3.2 jszip@^3.10 pdfmake@^0.3
 php artisan adminlte:plugins install --plugin=datatablesButtons
 ```
+
+> [!Warning]
+> The **Buttons** extension supports a single **Datatables** major version per release line: the **3.x** line of the extension requires **Datatables 2**, while the **4.x** line requires **Datatables 3**. Pairing the wrong lines leaves the table without any button and throws `Buttons requires DataTables 3 or newer` on the browser console, so keep both version constraints in sync when you upgrade either of them.
 
 > [!Note]
 > The `datatablesPlugins` key of **AdminLTE v3** was renamed to **`datatablesButtons`**. The old key is still accepted by the console command and redirects to the new one.
@@ -229,7 +232,7 @@ disable-animations | Disables the show/hide modal fade animations | any | `null`
 icon | An icon for the modal header (Bootstrap Icons by default) | string | `null` | no
 id | The modal `id` attribute, used to target the modal and show it | string | - | **yes**
 scrollable | Enables a scrollable modal. Use this when the modal content is large | any | `null` | no
-size | The modal size: `sm`, `lg`, `xl`, `fullscreen` or a responsive `fullscreen-{breakpoint}-down` value (`sm`, `md`, `lg`, `xl`, `xxl`) | string | `null` | no
+size | The modal size: `sm`, `lg`, `xl`, `xxl`, `fullscreen` or a responsive `fullscreen-{breakpoint}-down` value (`sm`, `md`, `lg`, `xl`, `xxl`) | string | `null` | no
 dialog-class | Additional classes for the `div.modal-dialog` element | string | `null` | no
 disable-footer | Renders the modal without a footer | any | `null` | no
 static-backdrop | Enables a static backdrop. The modal will not close when clicking outside it | any | `null` | no

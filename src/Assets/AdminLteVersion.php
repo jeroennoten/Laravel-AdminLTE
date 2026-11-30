@@ -29,9 +29,17 @@ class AdminLteVersion
     public const FALLBACK = '4.8';
 
     /**
-     * Gets the version of the installed AdminLTE distribution, which is used
-     * to build the CDN locations. This way the assets served from the CDN
-     * always match the ones provided by the composer dependency.
+     * Gets the version used to build the CDN locations. It is the major and
+     * minor version of the AdminLTE distribution that composer installed, so
+     * the assets served from the CDN always belong to the same release line
+     * as the ones provided by the composer dependency.
+     *
+     * Note the patch version is intentionally left out. The AdminLTE releases
+     * reach packagist and npm independently, so an exact patch version may
+     * not be published on the CDN yet, which would turn every asset location
+     * into a broken link. A CDN resolves a 'major.minor' version to the
+     * newest patch available on it instead. An exact version can still be
+     * pinned through the 'adminlte.assets.adminlte_version' configuration.
      *
      * @return string
      */
@@ -64,9 +72,9 @@ class AdminLteVersion
     }
 
     /**
-     * Detects the version that composer installed. It returns null when the
-     * version is not available or is not resolvable on a CDN (for example a
-     * development version like 'dev-master').
+     * Detects the major and minor version that composer installed. It returns
+     * null when the version is not available or is not resolvable on a CDN
+     * (for example a development version like 'dev-master').
      *
      * @return string|null
      */
@@ -88,6 +96,6 @@ class AdminLteVersion
 
         $version = ltrim($version, 'v');
 
-        return preg_match('/^\d+\.\d+(\.\d+)?/', $version) ? $version : null;
+        return preg_match('/^(\d+\.\d+)/', $version, $m) ? $m[1] : null;
     }
 }

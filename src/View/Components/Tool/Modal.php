@@ -12,12 +12,13 @@ class Modal extends Component
 
     /**
      * The available modal sizes. Note the fullscreen sizes are provided by
-     * Bootstrap 5 with an optional breakpoint suffix.
+     * Bootstrap 5 with an optional breakpoint suffix, and the 'xxl' one by
+     * AdminLTE from its 4.10 release.
      *
      * @var array
      */
     protected const SIZES = [
-        'sm', 'lg', 'xl', 'fullscreen', 'fullscreen-sm-down',
+        'sm', 'lg', 'xl', 'xxl', 'fullscreen', 'fullscreen-sm-down',
         'fullscreen-md-down', 'fullscreen-lg-down', 'fullscreen-xl-down',
         'fullscreen-xxl-down',
     ];
@@ -44,7 +45,7 @@ class Modal extends Component
     public $icon;
 
     /**
-     * The modal size (sm, lg or xl).
+     * The modal size, one of the values of the SIZES constant.
      *
      * @var string|null
      */

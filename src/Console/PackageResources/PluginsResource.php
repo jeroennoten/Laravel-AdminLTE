@@ -73,7 +73,7 @@ class PluginsResource extends PackageResource
     }
 
     /**
-     * Checks whether the npm package that provides the specified plugin is
+     * Checks whether the npm packages that provide the specified plugin are
      * available on the application node modules folder.
      *
      * @param  string  $pluginKey  A plugin key
@@ -93,13 +93,21 @@ class PluginsResource extends PackageResource
             return false;
         }
 
-        $path = $this->source.DIRECTORY_SEPARATOR.str_replace('/', DIRECTORY_SEPARATOR, $package);
+        $packages = array_merge([$package], array_keys($plugin['requires'] ?? []));
 
-        return File::isDirectory($path);
+        foreach ($packages as $pkg) {
+            $path = $this->source.DIRECTORY_SEPARATOR.str_replace('/', DIRECTORY_SEPARATOR, $pkg);
+
+            if (! File::isDirectory($path)) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     /**
-     * Gets the npm command required to install the package that provides the
+     * Gets the npm command required to install the packages that provide the
      * specified plugin.
      *
      * @param  string  $pluginKey  A plugin key
@@ -114,9 +122,17 @@ class PluginsResource extends PackageResource
         }
 
         $version = $plugin['version'] ?? null;
-        $package = isset($version) ? "{$plugin['package']}@{$version}" : $plugin['package'];
+        $packages = [isset($version) ? "{$plugin['package']}@{$version}" : $plugin['package']];
 
-        return "npm i {$package}";
+        // Some plugins are spread over multiple npm packages (for example, a
+        // framework specific theme). All of them are required to publish the
+        // plugin resources, so they are part of the suggested command.
+
+        foreach ($plugin['requires'] ?? [] as $pkg => $constraint) {
+            $packages[] = empty($constraint) ? $pkg : "{$pkg}@{$constraint}";
+        }
+
+        return 'npm i '.implode(' ', $packages);
     }
 
     /**

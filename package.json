@@ -18,10 +18,10 @@
     "author": "Jeroen Noten <jeroennoten@me.com>",
     "license": "MIT",
     "devDependencies": {
-        "@fontsource/source-sans-3": "^5.3.0",
-        "bootstrap": "^5.3.8",
-        "bootstrap-icons": "^1.13.1",
-        "overlayscrollbars": "^2.11.0",
+        "@fontsource/source-sans-3": "^5.3.1",
+        "bootstrap": "^5.3.9",
+        "bootstrap-icons": "^1.13.2",
+        "overlayscrollbars": "^2.17.1",
         "vitepress": "^2.0.0-alpha.19"
     }
 }

@@ -62,7 +62,7 @@ Key | What it points to | Published by
 To serve the third party assets locally, install them with `npm` and publish them:
 
 ```sh
-npm i bootstrap@^5.3 bootstrap-icons@^1.13 overlayscrollbars@^2.11 @fontsource/source-sans-3@^5.3
+npm i bootstrap@^5.3 bootstrap-icons@^1.13 overlayscrollbars@^2.17 @fontsource/source-sans-3@^5.3
 php artisan adminlte:install --only=vendor_assets
 ```
 
@@ -77,12 +77,15 @@ Every AdminLTE CDN location in the `assets.cdn` array carries a **`{version}` pl
 ],
 ```
 
-The placeholder is replaced at render time with the **version of `almasaeed2010/adminlte` that composer actually installed** in your project, read from the composer runtime metadata. So the CDN fallback follows your composer dependency automatically: when you bump the AdminLTE constraint in your `composer.json`, the CDN URLs move to the new version on their own and can never drift out of sync with the files published in `public/vendor/adminlte`.
+The placeholder is replaced at render time with the **release line of `almasaeed2010/adminlte` that composer actually installed** in your project, read from the composer runtime metadata. An installed `4.10.4` becomes `admin-lte@4.10`. So the CDN fallback follows your composer dependency automatically: when you bump the AdminLTE constraint in your `composer.json`, the CDN URLs move to the new line on their own and can never drift out of sync with the files published in `public/vendor/adminlte`.
+
+> [!Note]
+> Only the **major and minor** version reaches the URL, never the patch one. An AdminLTE release reaches packagist and npm independently, so the exact patch version composer installed may not be published on the CDN yet — and an unpublished version answers `404` on every stylesheet and script. A CDN resolves a `major.minor` version to the newest patch it carries, which keeps the locations working through that window.
 
 The `assets.adminlte_version` option lets you override that:
 
-- __`null`__ (the default): detect the composer installed version. This is what you want in almost every case.
-- __a version string__ (for example `'4.9.0'`): always use that version on the CDN locations, whatever composer installed. Useful when you deliberately want to pin the CDN to a version, or when you removed the composer dependency and only rely on the CDN.
+- __`null`__ (the default): detect the composer installed release line. This is what you want in almost every case.
+- __a version string__ (for example `'4.10.3'`): always use that version on the CDN locations, whatever composer installed. Useful when you deliberately want to pin the CDN to an exact version, or when you removed the composer dependency and only rely on the CDN. Make sure the version you pin is actually published on the CDN you use.
 
 > [!Note]
 > When the installed version cannot be detected, or when it is a development version such as `dev-master` (which is not resolvable on a CDN), the package falls back to a built-in version.
@@ -223,7 +226,7 @@ The AdminLTE v4 theming is driven by the **Bootstrap 5.3 and AdminLTE custom pro
 If you want to use **Laravel Mix** to compile the assets into single files instead of publishing them in the `/public/vendor` folder, start by installing the required `NPM` packages:
 
 ```sh
-npm i admin-lte@^4.9 bootstrap@^5.3 bootstrap-icons@^1.13 overlayscrollbars@^2.11 @fontsource/source-sans-3@^5.3
+npm i admin-lte@^4.10 bootstrap@^5.3 bootstrap-icons@^1.13 overlayscrollbars@^2.17 @fontsource/source-sans-3@^5.3
 ```
 
 Now, add the following to your `resources/js/app.js` file:
