@@ -5,6 +5,72 @@ All notable changes to this package are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- The `Modal` component accepts the **`xxl`** size, which **AdminLTE 4.10**
+  added to the template as `.modal-xxl` (1320px from the `xxl` breakpoint on).
+
+### Changed
+
+- The template dependency moved to `almasaeed2010/adminlte:^4.10`, which is the
+  release line the `xxl` modal size and the fixed tab card accent come from.
+- The third party pins follow the ones **AdminLTE 4.10.4** ships: Bootstrap
+  **5.3.9**, Bootstrap Icons **1.13.2**, OverlayScrollbars **2.17.1**, Source
+  Sans 3 **5.3.1**, Select2 **4.2.0**, Tom Select **2.7.0**, Tabulator
+  **6.7.1**, Chart.js **4.6.2** and Datatables **2.3.8**.
+- The **FullCalendar** catalogue entry moved to the **7.x** line, the one the
+  AdminLTE v4 demos are built on. FullCalendar 7 dropped the single
+  `index.global.min.js` bundle, so the entry now publishes `global.js`,
+  `skeleton.css` and the Bootstrap 5 theme of the `@fullcalendar/bootstrap5`
+  package. The file published by the previous entry is not tracked anymore, so
+  delete `public/vendor/fullcalendar/index.global.min.js` by hand after the
+  upgrade, and point your calendar code at the new file names.
+- A plugin that is spread over several npm packages now names all of them on
+  the install command that `adminlte:plugins` suggests, and reports itself as
+  unavailable until every one of them is present. Previously only the main
+  package was named, so the publish failed on a seemingly complete install.
+
+### Fixed
+
+- **The CDN mode served broken links after an AdminLTE release.** The locations
+  were built from the exact version composer installed, but the template
+  reaches packagist and npm independently, so a freshly released patch version
+  answered `404` on every AdminLTE stylesheet and script until npm caught up.
+  The locations now resolve the release line (`major.minor`), which a CDN maps
+  to the newest patch it has. An exact version can still be pinned through
+  `adminlte.assets.adminlte_version`.
+- **The Datatables export buttons never appeared.** The shipped configuration
+  and the plugins catalogue paired Datatables `2.x` with the Buttons extension
+  `4.x`, which requires Datatables `3`. The table rendered, but the buttons
+  were silently dropped and the browser console carried
+  `Buttons requires DataTables 3 or newer` plus a `TypeError`. Both now stay on
+  the `3.x` line of the extension.
+
+## [4.0.1] - 2026-09-28
+
+### Added
+
+- A static analysis stage (`Larastan`, level 5) and an integration smoke test
+  run on every push, beyond the existing test matrix.
+
+### Changed
+
+- The AdminLTE service is registered as a scoped instance instead of a
+  singleton, so the menu is rebuilt per request under Octane and FrankenPHP.
+- The authentication routes resource reports a skipped install with a hint when
+  `laravel/ui` is not available, instead of failing.
+
+### Fixed
+
+- The CDN fallback and the npm ranges served different versions of
+  OverlayScrollbars and of the web font, and the font pin sat below its own
+  declared floor.
+- The vendored bundles were executed again on every single page navigation of
+  Turbo and Livewire, and the notification poller registered a new timer on
+  each one of them.
+
 ## [4.0.0] - 2026-09-03
 
 The first release of the `4.x` line. It replaces the bundled **AdminLTE v3**

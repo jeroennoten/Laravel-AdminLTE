@@ -55,7 +55,7 @@
   "require": {
     "php": "^8.2",
     "laravel/framework": "^12.0|^13.0",
-    "almasaeed2010/adminlte": "^4.9"
+    "almasaeed2010/adminlte": "^4.10"
   },
   "require-dev": {
     "larastan/larastan": "^3.0",

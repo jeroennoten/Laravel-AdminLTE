@@ -102,7 +102,7 @@ class VendorAssetsResource extends PackageResource
             'overlayscrollbars' => [
                 'name' => 'OverlayScrollbars',
                 'package' => 'overlayscrollbars',
-                'version' => '^2.11',
+                'version' => '^2.17',
                 'source' => $nodePath.DIRECTORY_SEPARATOR.'overlayscrollbars',
                 'target' => public_path('vendor/overlayscrollbars'),
                 'resources' => [
