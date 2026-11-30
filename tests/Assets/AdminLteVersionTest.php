@@ -52,16 +52,21 @@ class AdminLteVersionTest extends TestCase
     }
 
     /**
-     * Gets the version of the AdminLTE distribution installed by composer.
+     * Gets the major and minor version of the AdminLTE distribution installed
+     * by composer, which is the one used to build the CDN locations.
      *
      * @return string
      */
     protected function getInstalledVersion()
     {
-        return ltrim(
+        $version = ltrim(
             InstalledVersions::getPrettyVersion(AdminLteVersion::PACKAGE),
             'v'
         );
+
+        preg_match('/^(\d+\.\d+)/', $version, $matches);
+
+        return $matches[1];
     }
 
     public function testTheConstants()
@@ -97,7 +102,7 @@ class AdminLteVersionTest extends TestCase
         config(['adminlte.assets.adminlte_version' => null]);
 
         $this->assertEquals($this->getInstalledVersion(), AdminLteVersion::get());
-        $this->assertMatchesRegularExpression('/^\d+\.\d+/', AdminLteVersion::get());
+        $this->assertMatchesRegularExpression('/^\d+\.\d+$/', AdminLteVersion::get());
     }
 
     public function testGetStripsTheVersionPrefix()
@@ -111,8 +116,35 @@ class AdminLteVersionTest extends TestCase
         };
 
         $this->withFakeInstalledVersions($mutator, function () {
-            $this->assertEquals('4.9.1', AdminLteVersion::get());
+            $this->assertEquals('4.9', AdminLteVersion::get());
         });
+    }
+
+    public function testGetDropsThePatchVersion()
+    {
+        config(['adminlte.assets.adminlte_version' => null]);
+
+        // An exact patch version may not be published on the CDN yet, so only
+        // the release line is used to build the locations.
+
+        $versions = [
+            '4.10.4' => '4.10',
+            '4.10' => '4.10',
+            '4.9.1-beta1' => '4.9',
+            '10.20.30' => '10.20',
+        ];
+
+        foreach ($versions as $installed => $expected) {
+            $mutator = function ($data) use ($installed) {
+                $data['versions'][AdminLteVersion::PACKAGE]['pretty_version'] = $installed;
+
+                return $data;
+            };
+
+            $this->withFakeInstalledVersions($mutator, function () use ($expected) {
+                $this->assertEquals($expected, AdminLteVersion::get());
+            });
+        }
     }
 
     public function testGetFallsBackOnADevelopmentVersion()
