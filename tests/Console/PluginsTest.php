@@ -98,6 +98,38 @@ class PluginsTest extends CommandTestCase
         $this->assertFalse($plugins->getLegacyPluginReplacement('dummy'));
     }
 
+    public function testTheInstallCommandCoversEveryRequiredPackage()
+    {
+        $plugins = new PluginsResource();
+
+        // A plugin provided by a single npm package.
+
+        $this->assertEquals(
+            'npm i flatpickr@^4.6',
+            $plugins->getInstallPackageCommand('flatpickr')
+        );
+
+        // A plugin spread over multiple npm packages. All of them are needed
+        // to publish the plugin resources, so the suggested command installs
+        // them at once.
+
+        $this->assertEquals(
+            'npm i datatables.net@^2.1 datatables.net-bs5@^2.1',
+            $plugins->getInstallPackageCommand('datatables')
+        );
+
+        $this->assertEquals(
+            'npm i datatables.net-buttons@^3.2 datatables.net-buttons-bs5@^3.2'
+            .' jszip@^3.10 pdfmake@^0.3',
+            $plugins->getInstallPackageCommand('datatablesButtons')
+        );
+
+        $this->assertEquals(
+            'npm i fullcalendar@^7.1 @fullcalendar/bootstrap5@^7.1',
+            $plugins->getInstallPackageCommand('fullcalendar')
+        );
+    }
+
     public function testWithInvalidOperation()
     {
         $this->artisan('adminlte:plugins dummy-op')

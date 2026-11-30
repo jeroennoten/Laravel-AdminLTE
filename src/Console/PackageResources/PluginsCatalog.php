@@ -10,6 +10,8 @@ class PluginsCatalog
      * - source: The source of the plugin (relative to base source).
      * - target: The target of the plugin (relative to base target).
      * - resources: An array with resources data items.
+     * - requires: Additional npm packages (as package => version constraint)
+     *   that the plugin resources are published from, besides the main one.
      * - ignore: A list of file patterns to ignore.
      * - recursive: Whether to copy files recursively (default is true).
      * - dependencies: A list of plugin keys that are required as dependencies.
@@ -43,6 +45,7 @@ class PluginsCatalog
             'name' => 'Datatables (requires jQuery)',
             'package' => 'datatables.net',
             'version' => '^2.1',
+            'requires' => ['datatables.net-bs5' => '^2.1'],
             'resources' => [
                 ['source' => 'datatables.net/js', 'target' => 'datatables/js'],
                 ['source' => 'datatables.net-bs5/js', 'target' => 'datatables/js'],
@@ -54,7 +57,12 @@ class PluginsCatalog
         'datatablesButtons' => [
             'name' => 'Datatables Buttons (requires jQuery and Datatables)',
             'package' => 'datatables.net-buttons',
-            'version' => '^4.0',
+            'version' => '^3.2',
+            'requires' => [
+                'datatables.net-buttons-bs5' => '^3.2',
+                'jszip' => '^3.10',
+                'pdfmake' => '^0.3',
+            ],
             'resources' => [
                 ['source' => 'datatables.net-buttons/js', 'target' => 'datatables/js'],
                 ['source' => 'datatables.net-buttons-bs5/js', 'target' => 'datatables/js'],
@@ -104,9 +112,14 @@ class PluginsCatalog
         'fullcalendar' => [
             'name' => 'FullCalendar',
             'package' => 'fullcalendar',
-            'version' => '^6.1',
-            'source' => 'fullcalendar/index.global.min.js',
-            'target' => 'fullcalendar/index.global.min.js',
+            'version' => '^7.1',
+            'requires' => ['@fullcalendar/bootstrap5' => '^7.1'],
+            'resources' => [
+                ['source' => 'fullcalendar/all/global.js', 'target' => 'fullcalendar/global.js'],
+                ['source' => 'fullcalendar/skeleton.css', 'target' => 'fullcalendar/skeleton.css'],
+                ['source' => '@fullcalendar/bootstrap5/global.js', 'target' => 'fullcalendar/bootstrap5.js'],
+                ['source' => '@fullcalendar/bootstrap5/theme.css', 'target' => 'fullcalendar/bootstrap5.css'],
+            ],
         ],
         'glightbox' => [
             'name' => 'GLightbox',

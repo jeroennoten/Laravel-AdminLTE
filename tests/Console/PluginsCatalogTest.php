@@ -99,6 +99,49 @@ class PluginsCatalogTest extends TestCase
         }
     }
 
+    public function testEveryExtraPackageIsWellFormed()
+    {
+        foreach ($this->makeCatalog()->get() as $key => $plugin) {
+            $this->assertIsArray($plugin['requires'] ?? [], "Bad requires on {$key}");
+
+            foreach ($plugin['requires'] ?? [] as $package => $constraint) {
+                $this->assertIsString($package, "Bad package on {$key}");
+                $this->assertNotEmpty($package, "Empty package on {$key}");
+                $this->assertIsString($constraint, "Bad constraint on {$key}");
+                $this->assertNotEquals(
+                    $plugin['package'], $package,
+                    "The main package is repeated on the requires of {$key}"
+                );
+            }
+        }
+    }
+
+    public function testTheDatatablesPluginsShareACompatibleReleaseLine()
+    {
+        // The Datatables Buttons extension only supports a single Datatables
+        // major version: the 3.x line of the extension requires Datatables 2,
+        // while the 4.x line requires Datatables 3. Pairing the wrong lines
+        // leaves the table without buttons and throws on the browser console,
+        // so both constraints must be kept in sync.
+
+        $catalog = $this->makeCatalog();
+
+        $this->assertEquals('^2.1', $catalog->get('datatables')['version']);
+        $this->assertEquals('^3.2', $catalog->get('datatablesButtons')['version']);
+
+        // The framework specific packages follow the line of their base one.
+
+        $this->assertEquals(
+            ['datatables.net-bs5' => '^2.1'],
+            $catalog->get('datatables')['requires']
+        );
+
+        $this->assertEquals(
+            '^3.2',
+            $catalog->get('datatablesButtons')['requires']['datatables.net-buttons-bs5']
+        );
+    }
+
     public function testGetLegacyReplacementWithAReplacement()
     {
         $catalog = $this->makeCatalog();
