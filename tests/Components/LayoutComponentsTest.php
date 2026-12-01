@@ -89,6 +89,26 @@ class LayoutComponentsTest extends TestCase
         );
     }
 
+    public function testTheNotificationPollerKeepsTheBadgeTextContrast()
+    {
+        // The badge is rendered with the 'text-bg-*' classes, that paint the
+        // background and the contrast text together. The periodic update must
+        // swap that very class, otherwise a pattern that only looks for 'bg-*'
+        // would also match inside 'text-bg-*' and leave a dangling 'text-'.
+
+        $this->renderComponent(
+            '<x-adminlte-navbar-notification id="nid" icon="bi bi-bell"'
+            .' badge-label="1" badge-color="warning"'
+            .' :update-cfg="[\'url\' => \'/notifications\', \'period\' => 10]"/>'
+        );
+
+        $html = $this->renderPushedAssets();
+
+        $this->assertStringContainsString('text-bg-${data.label_color}', $html);
+        $this->assertStringNotContainsString('classList.add(`bg-${data.label_color}`)', $html);
+        $this->assertStringNotContainsString("replace(/\\bbg-\\S+/g", $html);
+    }
+
     public function testNavbarNotificationClasses()
     {
         // Test basic component.

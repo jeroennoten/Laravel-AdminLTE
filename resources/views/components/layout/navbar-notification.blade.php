@@ -115,11 +115,13 @@
                 badge.textContent = (data.label && data.label > 0) ? data.label : '';
             }
 
-            // Update the badge color (Bootstrap 5: bg-* instead of badge-*).
+            // Update the badge color. The badge is rendered with the Bootstrap
+            // 'text-bg-*' classes, that paint the background and its contrast
+            // text together, so that is the class to swap.
 
             if (data.label_color && badge) {
-                badge.className = badge.className.replace(/\bbg-\S+/g, '');
-                badge.classList.add(`bg-${data.label_color}`);
+                badge.className = badge.className.replace(/(^|\s)text-bg-\S+/g, '$1');
+                badge.classList.add(`text-bg-${data.label_color}`);
             }
 
             // Update the icon color.

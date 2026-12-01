@@ -2,6 +2,8 @@
 
 use Illuminate\Routing\Route;
 use Illuminate\Support\Facades\Route as RouteFacade;
+use JeroenNoten\LaravelAdminLte\Menu\Builder;
+use JeroenNoten\LaravelAdminLte\Menu\Filters\ClassesFilter;
 
 class ClassesFilterTest extends TestCase
 {
@@ -302,5 +304,25 @@ class ClassesFilterTest extends TestCase
         $this->assertStringContainsString('active', $menu[0]['class']);
         $this->assertStringContainsString('foo', $menu[0]['class']);
         $this->assertStringContainsString('bar', $menu[0]['class']);
+    }
+
+    public function testSubmenuClassesDoNotRequireTheActiveFilter()
+    {
+        // A custom filters list may leave the ActiveFilter out, or place it
+        // after the ClassesFilter. The submenu items then carry no 'active'
+        // property, and that must not abort the compilation of the menu.
+
+        $builder = new Builder([new ClassesFilter()]);
+
+        $builder->add([
+            'text' => 'Users',
+            'icon' => 'bi bi-people',
+            'submenu' => [['text' => 'List', 'url' => 'users']],
+        ]);
+
+        $menu = $builder->menu;
+
+        $this->assertCount(1, $menu);
+        $this->assertEquals('', $menu[0]['submenu_class']);
     }
 }

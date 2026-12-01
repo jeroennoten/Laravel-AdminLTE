@@ -179,7 +179,7 @@ Also, note the `update_cfg` is optional, so you can implement your own update pr
 When fetching new data from the configured `url` or `route` (on the `update_cfg` array), the response should be a `json` containing any of the next properties (all optionals):
 
 - **label**: The new label for the badge.
-- **label_color**: The new color for the badge (applied as a `bg-{color}` class).
+- **label_color**: The new color for the badge (applied as a `text-bg-{color}` class).
 - **icon_color**: The new color for the icon (applied as a `text-{color}` class).
 - **dropdown**: The new `HTML` for the dropdown main content (only for **dropdown mode**).
 

@@ -447,6 +447,55 @@ class BuilderTest extends TestCase
         $this->assertEquals('/profile', $builder->menu[0]['submenu'][0]['url']);
     }
 
+    public function testAddBeforeAndAfterKeepThePositionAfterARemoval()
+    {
+        // Removing an item leaves a gap on the keys of the raw menu. The new
+        // items must still land next to the requested target.
+
+        $builder = $this->makeMenuBuilder();
+
+        $builder->add(
+            ['text' => 'A', 'url' => '/a', 'key' => 'a'],
+            ['text' => 'B', 'url' => '/b', 'key' => 'b'],
+            ['text' => 'C', 'url' => '/c', 'key' => 'c'],
+            ['text' => 'D', 'url' => '/d', 'key' => 'd'],
+        );
+
+        $builder->remove('a');
+        $builder->addBefore('d', ['text' => 'X', 'url' => '/x']);
+        $builder->addAfter('b', ['text' => 'Y', 'url' => '/y']);
+
+        $this->assertEquals(
+            ['B', 'Y', 'C', 'X', 'D'],
+            array_column($builder->menu, 'text')
+        );
+    }
+
+    public function testAddBeforeAndAfterKeepThePositionAfterARemovalOnSubmenu()
+    {
+        $builder = $this->makeMenuBuilder();
+
+        $builder->add([
+            'text' => 'Home',
+            'url' => '/',
+            'key' => 'home',
+            'submenu' => [
+                ['text' => 'S1', 'url' => '/s1', 'key' => 's1'],
+                ['text' => 'S2', 'url' => '/s2', 'key' => 's2'],
+                ['text' => 'S3', 'url' => '/s3', 'key' => 's3'],
+                ['text' => 'S4', 'url' => '/s4', 'key' => 's4'],
+            ],
+        ]);
+
+        $builder->remove('s1');
+        $builder->addBefore('s4', ['text' => 'X', 'url' => '/x']);
+
+        $this->assertEquals(
+            ['S2', 'S3', 'X', 'S4'],
+            array_column($builder->menu[0]['submenu'], 'text')
+        );
+    }
+
     public function testItemKeyExists()
     {
         // Build the menu.
