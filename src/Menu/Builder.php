@@ -321,8 +321,14 @@ class Builder
         } else {
             $targetPath = implode('.', array_slice($itemPath, 0, -1)) ?: null;
             $targetArr = Arr::get($this->rawMenu, $targetPath, $this->rawMenu);
+
+            // The splice offset is a position, not a key. Both only match
+            // while the array has no gaps, but removing an item leaves one,
+            // so the position of the target is looked up instead.
+
+            $position = array_search($itemKeyIdx, array_keys($targetArr), true);
             $offset = ($where === self::ADD_AFTER) ? 1 : 0;
-            array_splice($targetArr, $itemKeyIdx + $offset, 0, $items);
+            array_splice($targetArr, $position + $offset, 0, $items);
         }
 
         // Apply changes on the raw menu.

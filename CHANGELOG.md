@@ -34,6 +34,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **`addBefore()` and `addAfter()` misplaced the new items after a `remove()`.**
+  The menu builder used the array key of the target item as the position of
+  the insertion, but removing an item leaves a gap on the keys, so the new
+  items landed after the target (or at the end of the menu) instead of next to
+  it. The position of the target is now looked up.
+- **The periodic update of a navbar notification broke the badge contrast.** The
+  badge is rendered with the `text-bg-*` classes, but the update script only
+  swapped `bg-*` ones, whose pattern also matched inside `text-bg-*` and left a
+  dangling `text-` class behind. The script now swaps the `text-bg-*` class.
+- **`ClassesFilter` aborted the menu without the `ActiveFilter`.** A custom
+  list of filters that leaves the `ActiveFilter` out (or places it after the
+  `ClassesFilter`) raised `Undefined array key "active"` on every sidebar
+  submenu.
 - **The CDN mode served broken links after an AdminLTE release.** The locations
   were built from the exact version composer installed, but the template
   reaches packagist and npm independently, so a freshly released patch version

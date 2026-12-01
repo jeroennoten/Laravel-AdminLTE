@@ -60,9 +60,11 @@ class ClassesFilter implements FilterInterface
         $classes = [];
 
         // Add the "menu-open" class when a sidebar submenu is active. Note we
-        // need to add the class to sidebar submenu items only.
+        // need to add the class to sidebar submenu items only, and the
+        // 'active' property is set by the ActiveFilter, that may not be part
+        // of a custom list of filters.
 
-        if (SidebarItemHelper::isValidItem($item) && $item['active']) {
+        if (SidebarItemHelper::isValidItem($item) && ! empty($item['active'])) {
             $classes[] = 'menu-open';
         }
 
