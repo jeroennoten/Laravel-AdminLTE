@@ -106,7 +106,7 @@ class LayoutComponentsTest extends TestCase
 
         $this->assertStringContainsString('text-bg-${data.label_color}', $html);
         $this->assertStringNotContainsString('classList.add(`bg-${data.label_color}`)', $html);
-        $this->assertStringNotContainsString("replace(/\\bbg-\\S+/g", $html);
+        $this->assertStringNotContainsString('replace(/\\bbg-\\S+/g', $html);
     }
 
     public function testNavbarNotificationClasses()
