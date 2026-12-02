@@ -34,6 +34,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **The periodic update of a navbar notification could break its icon.** The
+  pattern that removes the old icon color also matched inside icon names such
+  as `bi-text-center`. Only whole classes are removed now.
+- **The periodic update of a navbar notification ignored the v3 color names.**
+  A polled `label_color` or `icon_color` such as `lightblue` is now translated
+  like on the first render.
 - **`addBefore()` and `addAfter()` misplaced the new items after a `remove()`.**
   The menu builder used the array key of the target item as the position of
   the insertion, but removing an item leaves a gap on the keys, so the new
