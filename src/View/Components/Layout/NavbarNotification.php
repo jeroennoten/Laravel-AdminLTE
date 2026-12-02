@@ -167,6 +167,20 @@ class NavbarNotification extends Component
     }
 
     /**
+     * Make the map of color names that the periodic update has to translate.
+     * It is empty when the v3 alias stylesheet is in use, since the old color
+     * names are valid CSS classes on their own then.
+     *
+     * @return array
+     */
+    public function makeColorAliases()
+    {
+        return config('adminlte.assets.extended_colors_v3_aliases', false)
+            ? []
+            : static::$v3ColorAliases;
+    }
+
+    /**
      * Make the period time for updating the notification badge.
      *
      * @return int
