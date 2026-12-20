@@ -104,9 +104,60 @@ class LayoutComponentsTest extends TestCase
 
         $html = $this->renderPushedAssets();
 
-        $this->assertStringContainsString('text-bg-${data.label_color}', $html);
-        $this->assertStringNotContainsString('classList.add(`bg-${data.label_color}`)', $html);
+        $this->assertStringContainsString('classList.add(`text-bg-${', $html);
+        $this->assertStringNotContainsString('classList.add(`bg-${', $html);
         $this->assertStringNotContainsString('replace(/\\bbg-\\S+/g', $html);
+    }
+
+    public function testTheNotificationPollerKeepsTheIconName()
+    {
+        // The icon name may hold 'text-' too (like 'bi-text-center'), so only
+        // a whole class that starts with 'text-' can be swapped.
+
+        $this->renderComponent(
+            '<x-adminlte-navbar-notification id="nid" icon="bi bi-text-center"'
+            .' :update-cfg="[\'url\' => \'/notifications\', \'period\' => 10]"/>'
+        );
+
+        $this->assertStringContainsString(
+            "icon.className.replace(/(^|\\s)text-\\S+/g, '$1')",
+            $this->renderPushedAssets()
+        );
+    }
+
+    public function testTheNotificationPollerTranslatesTheV3ColorNames()
+    {
+        // The first render translates the old color names, so the periodic
+        // update has to translate the polled ones in the same way.
+
+        config(['adminlte.assets.extended_colors_v3_aliases' => false]);
+
+        $this->renderComponent(
+            '<x-adminlte-navbar-notification id="nid" icon="bi bi-bell"'
+            .' :update-cfg="[\'url\' => \'/notifications\', \'period\' => 10]"/>'
+        );
+
+        $this->assertStringContainsString(
+            '"lightblue":"sky"',
+            $this->renderPushedAssets()
+        );
+    }
+
+    public function testTheNotificationPollerKeepsTheColorNamesWithTheV3Aliases()
+    {
+        // With the v3 alias stylesheet the old names are classes on their own.
+
+        config(['adminlte.assets.extended_colors_v3_aliases' => true]);
+
+        $this->renderComponent(
+            '<x-adminlte-navbar-notification id="nid" icon="bi bi-bell"'
+            .' :update-cfg="[\'url\' => \'/notifications\', \'period\' => 10]"/>'
+        );
+
+        $js = $this->renderPushedAssets();
+
+        $this->assertStringContainsString('const colorAliases = {};', $js);
+        $this->assertStringNotContainsString('"lightblue":"sky"', $js);
     }
 
     public function testNavbarNotificationClasses()

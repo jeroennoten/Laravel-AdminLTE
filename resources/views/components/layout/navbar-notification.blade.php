@@ -115,20 +115,30 @@
                 badge.textContent = (data.label && data.label > 0) ? data.label : '';
             }
 
+            // The color names are translated like on the first render, so an
+            // AdminLTE v3 name still maps to an existing class.
+
+            const colorAliases = @json((object) $makeColorAliases());
+
+            const resolveColor = (color) =>
+                Object.prototype.hasOwnProperty.call(colorAliases, color)
+                    ? colorAliases[color]
+                    : color;
+
             // Update the badge color. The badge is rendered with the Bootstrap
             // 'text-bg-*' classes, that paint the background and its contrast
             // text together, so that is the class to swap.
 
             if (data.label_color && badge) {
                 badge.className = badge.className.replace(/(^|\s)text-bg-\S+/g, '$1');
-                badge.classList.add(`text-bg-${data.label_color}`);
+                badge.classList.add(`text-bg-${resolveColor(data.label_color)}`);
             }
 
             // Update the icon color.
 
             if (data.icon_color && icon) {
-                icon.className = icon.className.replace(/\btext-\S+/g, '');
-                icon.classList.add(`text-${data.icon_color}`);
+                icon.className = icon.className.replace(/(^|\s)text-\S+/g, '$1');
+                icon.classList.add(`text-${resolveColor(data.icon_color)}`);
             }
 
             // Update the dropdown content.
